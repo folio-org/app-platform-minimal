@@ -1,20 +1,40 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012101",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012102",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012101",
+  "version" : "2.2.0-SNAPSHOT.100200000012102",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2263",
+    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2142",
+    "name" : "mod-password-validator",
+    "version" : "4.1.0-SNAPSHOT.2142"
+  }, {
+    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2273",
     "name" : "mod-login-keycloak",
-    "version" : "4.1.0-SNAPSHOT.2263"
+    "version" : "4.1.0-SNAPSHOT.2273"
   }, {
-    "id" : "mod-roles-keycloak-4.1.0-SNAPSHOT.2682",
+    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2391",
+    "name" : "mod-users-keycloak",
+    "version" : "4.1.0-SNAPSHOT.2391"
+  }, {
+    "id" : "mod-roles-keycloak-4.1.0-SNAPSHOT.2690",
     "name" : "mod-roles-keycloak",
-    "version" : "4.1.0-SNAPSHOT.2682"
+    "version" : "4.1.0-SNAPSHOT.2690"
   }, {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2485",
+    "id" : "mod-notes-8.1.0-SNAPSHOT.2264",
+    "name" : "mod-notes",
+    "version" : "8.1.0-SNAPSHOT.2264"
+  }, {
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2493",
     "name" : "mod-scheduler",
-    "version" : "4.1.0-SNAPSHOT.2485"
+    "version" : "4.1.0-SNAPSHOT.2493"
+  }, {
+    "id" : "mod-settings-1.4.0-SNAPSHOT.2503",
+    "name" : "mod-settings",
+    "version" : "1.4.0-SNAPSHOT.2503"
+  }, {
+    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2183",
+    "name" : "mod-okapi-facade",
+    "version" : "4.1.0-SNAPSHOT.2183"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -35,26 +55,6 @@
     "id" : "mod-users-bl-8.1.0-SNAPSHOT.2017",
     "name" : "mod-users-bl",
     "version" : "8.1.0-SNAPSHOT.2017"
-  }, {
-    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2137",
-    "name" : "mod-password-validator",
-    "version" : "4.1.0-SNAPSHOT.2137"
-  }, {
-    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2376",
-    "name" : "mod-users-keycloak",
-    "version" : "4.1.0-SNAPSHOT.2376"
-  }, {
-    "id" : "mod-notes-8.1.0-SNAPSHOT.2252",
-    "name" : "mod-notes",
-    "version" : "8.1.0-SNAPSHOT.2252"
-  }, {
-    "id" : "mod-settings-1.4.0-SNAPSHOT.2496",
-    "name" : "mod-settings",
-    "version" : "1.4.0-SNAPSHOT.2496"
-  }, {
-    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2171",
-    "name" : "mod-okapi-facade",
-    "version" : "4.1.0-SNAPSHOT.2171"
   }, {
     "id" : "mod-locations-1.0.0-SNAPSHOT.2114",
     "name" : "mod-locations",
@@ -1372,7 +1372,7 @@
       }
     }
   }, {
-    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2137",
+    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2142",
     "name" : "Password Validator Module",
     "requires" : [ {
       "id" : "users",
@@ -1446,7 +1446,7 @@
       "subPermissions" : [ "validation.validate.post", "validation.rules.item.post", "validation.rules.item.put", "validation.rules.item.get" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-password-validator:4.1.0-SNAPSHOT.2137",
+      "dockerImage" : "folioci/mod-password-validator:4.1.0-SNAPSHOT.2142",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -1488,7 +1488,7 @@
       }
     }
   }, {
-    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2263",
+    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2273",
     "name" : "keycloak-login",
     "requires" : [ {
       "id" : "users",
@@ -1717,7 +1717,7 @@
       "event" : "mod-login-keycloak.logout.v1"
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-login-keycloak:4.1.0-SNAPSHOT.2263",
+      "dockerImage" : "folioci/mod-login-keycloak:4.1.0-SNAPSHOT.2273",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -1808,7 +1808,7 @@
       "dockerCMD" : [ "verify.user=true" ]
     }
   }, {
-    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2376",
+    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2391",
     "name" : "Users business logic (with Keycloak)",
     "requires" : [ {
       "id" : "users",
@@ -2047,7 +2047,7 @@
       "subPermissions" : [ "users-keycloak.migrations.post", "users-keycloak.migrations.get", "users-keycloak.migrations.delete", "users-keycloak.idp-migrations.post", "users-keycloak.idp-migrations.delete", "users-keycloak.item.get", "users-keycloak.item.post", "users-keycloak.item.put", "users-keycloak.item.delete", "users-keycloak.password-reset-link.generate", "users-keycloak.password-reset-link.reset", "users-keycloak.password-reset-link.validate", "users-keycloak.read.restricted", "users-keycloak.read.basic", "users-keycloak.users.permissions.collection.get", "users-keycloak.auth-users.item.get", "users-keycloak.auth-users.item.post" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-users-keycloak:4.1.0-SNAPSHOT.2376",
+      "dockerImage" : "folioci/mod-users-keycloak:4.1.0-SNAPSHOT.2391",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -2065,7 +2065,7 @@
       }
     }
   }, {
-    "id" : "mod-roles-keycloak-4.1.0-SNAPSHOT.2682",
+    "id" : "mod-roles-keycloak-4.1.0-SNAPSHOT.2690",
     "name" : "roles-keycloak",
     "requires" : [ {
       "id" : "permissions",
@@ -2579,7 +2579,7 @@
       }
     },
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-roles-keycloak:4.1.0-SNAPSHOT.2682",
+      "dockerImage" : "folioci/mod-roles-keycloak:4.1.0-SNAPSHOT.2690",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -2630,7 +2630,7 @@
       }
     }
   }, {
-    "id" : "mod-notes-8.1.0-SNAPSHOT.2252",
+    "id" : "mod-notes-8.1.0-SNAPSHOT.2264",
     "name" : "Notes",
     "requires" : [ {
       "id" : "users",
@@ -2773,7 +2773,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-notes:8.1.0-SNAPSHOT.2252",
+      "dockerImage" : "folioci/mod-notes:8.1.0-SNAPSHOT.2264",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -2851,7 +2851,7 @@
       }
     }
   }, {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2485",
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2493",
     "name" : "Scheduler",
     "provides" : [ {
       "id" : "scheduler",
@@ -2917,7 +2917,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2485",
+      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2493",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -2959,7 +2959,7 @@
       }
     }
   }, {
-    "id" : "mod-settings-1.4.0-SNAPSHOT.2496",
+    "id" : "mod-settings-1.4.0-SNAPSHOT.2503",
     "name" : "settings",
     "requires" : [ {
       "id" : "authtoken",
@@ -3147,7 +3147,7 @@
       "subPermissions" : [ "mod-settings.entries.item.post", "mod-settings.entries.collection.get", "mod-settings.entries.item.get", "mod-settings.entries.item.put", "mod-settings.entries.item.delete", "mod-settings.entries.put" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-settings:1.4.0-SNAPSHOT.2496",
+      "dockerImage" : "folioci/mod-settings:1.4.0-SNAPSHOT.2503",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
@@ -3183,7 +3183,7 @@
       }
     }
   }, {
-    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2171",
+    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2183",
     "name" : "Okapi facade",
     "requires" : [ ],
     "provides" : [ {
@@ -3646,7 +3646,7 @@
       "subPermissions" : [ "okapi.deploy", "okapi.modules", "okapi.tenants", "okapi.tenantmodules", "okapi.timers", "okapi.interfaces", "okapi.version.get", "okapi.env" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-okapi-facade:4.1.0-SNAPSHOT.2171",
+      "dockerImage" : "folioci/mod-okapi-facade:4.1.0-SNAPSHOT.2183",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
