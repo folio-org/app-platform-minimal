@@ -1,16 +1,36 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012102",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012104",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012102",
+  "version" : "2.2.0-SNAPSHOT.100200000012104",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
+    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2327",
+    "name" : "mod-login-keycloak",
+    "version" : "4.1.0-SNAPSHOT.2327"
+  }, {
+    "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
+    "name" : "mod-configuration",
+    "version" : "5.14.0-SNAPSHOT.2030"
+  }, {
+    "id" : "mod-permissions-6.9.0-SNAPSHOT.2011",
+    "name" : "mod-permissions",
+    "version" : "6.9.0-SNAPSHOT.2011"
+  }, {
+    "id" : "mod-tags-3.1.0-SNAPSHOT.2095",
+    "name" : "mod-tags",
+    "version" : "3.1.0-SNAPSHOT.2095"
+  }, {
+    "id" : "mod-users-19.7.0-SNAPSHOT.2173",
+    "name" : "mod-users",
+    "version" : "19.7.0-SNAPSHOT.2173"
+  }, {
+    "id" : "mod-users-bl-8.1.0-SNAPSHOT.2017",
+    "name" : "mod-users-bl",
+    "version" : "8.1.0-SNAPSHOT.2017"
+  }, {
     "id" : "mod-password-validator-4.1.0-SNAPSHOT.2142",
     "name" : "mod-password-validator",
     "version" : "4.1.0-SNAPSHOT.2142"
-  }, {
-    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2273",
-    "name" : "mod-login-keycloak",
-    "version" : "4.1.0-SNAPSHOT.2273"
   }, {
     "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2391",
     "name" : "mod-users-keycloak",
@@ -35,26 +55,6 @@
     "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2183",
     "name" : "mod-okapi-facade",
     "version" : "4.1.0-SNAPSHOT.2183"
-  }, {
-    "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
-    "name" : "mod-configuration",
-    "version" : "5.14.0-SNAPSHOT.2030"
-  }, {
-    "id" : "mod-permissions-6.9.0-SNAPSHOT.2011",
-    "name" : "mod-permissions",
-    "version" : "6.9.0-SNAPSHOT.2011"
-  }, {
-    "id" : "mod-tags-3.1.0-SNAPSHOT.2095",
-    "name" : "mod-tags",
-    "version" : "3.1.0-SNAPSHOT.2095"
-  }, {
-    "id" : "mod-users-19.7.0-SNAPSHOT.2173",
-    "name" : "mod-users",
-    "version" : "19.7.0-SNAPSHOT.2173"
-  }, {
-    "id" : "mod-users-bl-8.1.0-SNAPSHOT.2017",
-    "name" : "mod-users-bl",
-    "version" : "8.1.0-SNAPSHOT.2017"
   }, {
     "id" : "mod-locations-1.0.0-SNAPSHOT.2114",
     "name" : "mod-locations",
@@ -1488,7 +1488,7 @@
       }
     }
   }, {
-    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2273",
+    "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2327",
     "name" : "keycloak-login",
     "requires" : [ {
       "id" : "users",
@@ -1558,7 +1558,7 @@
       }, {
         "methods" : [ "POST" ],
         "pathPattern" : "/authn/update",
-        "permissionsRequired" : [ ],
+        "permissionsRequired" : [ "*" ],
         "modulePermissions" : [ "users.collection.get", "configuration.entries.collection.get" ]
       }, {
         "methods" : [ "POST" ],
@@ -1717,7 +1717,7 @@
       "event" : "mod-login-keycloak.logout.v1"
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-login-keycloak:4.1.0-SNAPSHOT.2273",
+      "dockerImage" : "folioci/mod-login-keycloak:4.1.0-SNAPSHOT.2327",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
