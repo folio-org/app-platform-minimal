@@ -2,8 +2,9 @@
 
 Every `app-*` repository ships four workflows, generated from `folio-app-template`. Each is a thin
 wrapper that calls a reusable workflow in
-[`kitfox-github`](https://github.com/folio-org/kitfox-github) with `secrets: inherit`; the wrapper
-holds only the trigger and the app-specific inputs, while the reusable workflow holds the logic.
+[`kitfox-github`](https://github.com/folio-org/kitfox-github) and passes it only the secrets it needs; the
+wrapper holds only the trigger, the permissions and the app-specific inputs, while the reusable workflow holds the
+logic.
 
 | Workflow | Trigger | Calls (kitfox-github) | Purpose |
 |---|---|---|---|
@@ -55,7 +56,7 @@ branch's `pom.xml`; this workflow only names the branch and the validation switc
 | `skip_dependency_validation` | `false` / `true` / `bypass` | `false` |
 | `dry_run` | Build without committing the lock file | `false` |
 
-The wrapper fixes `need_pr: false`, `publish: false`, and `rely_on_FAR: true` — the combination that
+The wrapper fixes `need_pr: false` and `rely_on_FAR: true` — the combination that
 makes a feature build correct (see the flow doc for why) — and versions the app with the feature
 branch's commit hash (`X.Y.Z-SNAPSHOT.<shortSha>`). It routes through the orchestrator
 `application-update.yml`, so the run also gets a summary and a Slack notification.
@@ -69,8 +70,9 @@ branch's commit hash (`X.Y.Z-SNAPSHOT.<shortSha>`). It routes through the orches
 **Trigger**: `workflow_dispatch`
 
 Tags a commit with the application version, creates a GitHub Release, and attaches
-`application-descriptor.json` as a release asset. Normally invoked automatically after a successful
-FAR publish (`post-merge-flow.yml`); this manual wrapper exists for re-running or ad-hoc releases.
+`application-descriptor.json` as a release asset. Normally `kitfox-github` `post-update-flow.yml` releases
+the application after it publishes the descriptor to FAR; this manual wrapper exists for re-running or ad-hoc
+releases.
 
 | Dispatch input | Description | Default |
 |---|---|---|
@@ -86,13 +88,13 @@ FAR publish (`post-merge-flow.yml`); this manual wrapper exists for re-running o
 **File**: `.github/workflows/release-preparation.yml`
 **Trigger**: `workflow_dispatch`
 
-Creates a new release branch (e.g. `R2-2024`) seeded from a previous release branch, pinning module
+Creates a new release branch (`R<N>-<YYYY>`) seeded from a previous release branch, pinning module
 versions for the new release line. Typically run by the Kitfox team during release cutover.
 
 | Dispatch input | Description | Default |
 |---|---|---|
-| `previous_release_branch` | Previous release branch, e.g. `R1-2024` (**required**) | - |
-| `new_release_branch` | New release branch, e.g. `R2-2024` (**required**) | - |
+| `previous_release_branch` | Previous release branch (**required**) | - |
+| `new_release_branch` | New release branch (**required**) | - |
 | `use_snapshot_fallback` | Fall back to `snapshot` if the previous branch is missing | `false` |
 | `use_snapshot_version` | Use the snapshot version as the base | `false` |
 | `need_pr` | Require a PR for version updates on the new branch | `true` |
@@ -108,8 +110,12 @@ versions for the new release line. Typically run by the Kitfox team during relea
 
 - **`app_name` / `repo`** are derived from the repository (`github.event.repository.name`,
   `github.repository`) — never hardcoded.
-- **`secrets: inherit`** passes org/repo secrets through to the reusable workflow; the wrappers
-  declare no secrets of their own.
+- **Explicit secrets, no `secrets: inherit`.** The update and feature build wrappers pass `EUREKA_HEADER_KEY`,
+  `EUREKA_HEADER_VALUE`, `EUREKA_REGISTRY_S3_ACCESS_KEY_ID`, `EUREKA_REGISTRY_S3_SECRET_ACCESS_KEY` (read-only
+  key of the S3 fallback module registry) and `EUREKA_CI_SLACK_BOT_TOKEN`; the release wrappers pass only the
+  Slack token. All are organization secrets. The GitHub App key is never available in application repositories.
+- **Permissions per job**, `permissions: {}` at the workflow level. Commits, PRs and releases are made with the
+  repository's `github.token`.
 - **`@master` pin** on the `kitfox-github` reusable workflow.
 - **`dry_run`** is available on every manual workflow and performs no destructive action (no commit,
   push, PR, tag, or FAR publish).

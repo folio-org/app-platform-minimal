@@ -47,7 +47,7 @@ branch:
   <fallbackModuleRegistries>
     <registry>
       <type>s3</type>
-      <bucket>eureka-custom-registry</bucket>
+      <bucket>BUCKET_NAME</bucket>
       <path>descriptors</path>
     </registry>
   </fallbackModuleRegistries>
@@ -55,9 +55,12 @@ branch:
   <!-- Custom modules' images are not in Docker Hub, so skip artifact validation for them -->
   <validateFallbackArtifacts>false</validateFallbackArtifacts>
 
-  <awsRegion>us-east-1</awsRegion>
+  <awsRegion>AWS_REGION</awsRegion>
 </configuration>
 ```
+
+The generator reads the bucket with the read-only key from the `EUREKA_REGISTRY_S3_ACCESS_KEY_ID` and
+`EUREKA_REGISTRY_S3_SECRET_ACCESS_KEY` organization secrets, which the wrapper passes explicitly.
 
 Notes:
 
@@ -101,7 +104,7 @@ branch HEAD short SHA (`gh api repos/<repo>/commits/<branch> --jq '.sha[0:7]'`).
 is passed as `build_number` and becomes the version suffix (`X.Y.Z-SNAPSHOT.<shortSha>`).
 
 The wrapper calls `application-update.yml` with fixed values that make a feature build correct:
-`need_pr: false` (commit straight to the feature branch), `publish: false` (never reaches FAR), and
+`need_pr: false` (commit straight to the feature branch) and
 `rely_on_FAR: true` (a feature branch has no matching branch in `platform-lsp`, so dependency
 validation resolves against FAR instead of a platform descriptor). Routing through the orchestrator
 (`application-update.yml`) rather than the flow directly also produces the run summary and the Slack
