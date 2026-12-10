@@ -18,15 +18,14 @@ concurrency:
   group: update-scan-${{ github.repository }}
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 jobs:
   get-config:
     name: Get Configuration
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       branches: ${{ steps.get-config.outputs.branches }}
       branch_count: ${{ steps.get-config.outputs.branch_count }}
@@ -45,6 +44,10 @@ jobs:
     name: Update ${{ matrix.branch }}
     needs: get-config
     if: needs.get-config.outputs.branch_count > 0
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     strategy:
       matrix:
         include: ${{ fromJson(needs.get-config.outputs.branch_config) }}
@@ -66,5 +69,9 @@ jobs:
       pr_labels: ${{ needs.get-config.outputs.pr_labels }}
       skip_interface_validation: ${{ matrix.skip_interface_validation }}
       skip_dependency_validation: ${{ matrix.skip_dependency_validation }}
-      publish: ${{ matrix.publish }}
-    secrets: inherit
+    secrets:
+      EUREKA_HEADER_KEY: ${{ secrets.EUREKA_HEADER_KEY }}
+      EUREKA_HEADER_VALUE: ${{ secrets.EUREKA_HEADER_VALUE }}
+      EUREKA_REGISTRY_S3_ACCESS_KEY_ID: ${{ secrets.EUREKA_REGISTRY_S3_ACCESS_KEY_ID }}
+      EUREKA_REGISTRY_S3_SECRET_ACCESS_KEY: ${{ secrets.EUREKA_REGISTRY_S3_SECRET_ACCESS_KEY }}
+      EUREKA_CI_SLACK_BOT_TOKEN: ${{ secrets.EUREKA_CI_SLACK_BOT_TOKEN }}

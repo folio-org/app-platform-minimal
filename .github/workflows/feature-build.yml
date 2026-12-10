@@ -39,15 +39,14 @@ concurrency:
   group: feature-build-${{ github.repository }}-${{ inputs.branch }}
   cancel-in-progress: false
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
+permissions: {}
 
 jobs:
   resolve-build-number:
     name: Resolve Build Number
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       build_number: ${{ steps.resolve.outputs.build_number }}
     steps:
@@ -71,17 +70,25 @@ jobs:
   build:
     name: Build Feature Descriptor
     needs: resolve-build-number
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
     uses: folio-org/kitfox-github/.github/workflows/application-update.yml@master
     with:
       app_name: ${{ github.event.repository.name }}
       repo: ${{ github.repository }}
       branch: ${{ inputs.branch }}
       need_pr: false
-      publish: false
       rely_on_FAR: true
       build_number: ${{ needs.resolve-build-number.outputs.build_number }}
       workflow_run_number: ${{ github.run_number }}
       skip_interface_validation: ${{ inputs.skip_interface_validation }}
       skip_dependency_validation: ${{ inputs.skip_dependency_validation }}
       dry_run: ${{ inputs.dry_run }}
-    secrets: inherit
+    secrets:
+      EUREKA_HEADER_KEY: ${{ secrets.EUREKA_HEADER_KEY }}
+      EUREKA_HEADER_VALUE: ${{ secrets.EUREKA_HEADER_VALUE }}
+      EUREKA_REGISTRY_S3_ACCESS_KEY_ID: ${{ secrets.EUREKA_REGISTRY_S3_ACCESS_KEY_ID }}
+      EUREKA_REGISTRY_S3_SECRET_ACCESS_KEY: ${{ secrets.EUREKA_REGISTRY_S3_SECRET_ACCESS_KEY }}
+      EUREKA_CI_SLACK_BOT_TOKEN: ${{ secrets.EUREKA_CI_SLACK_BOT_TOKEN }}

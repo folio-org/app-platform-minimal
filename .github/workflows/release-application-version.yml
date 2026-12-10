@@ -27,9 +27,13 @@ on:
         type: boolean
         default: false
 
+permissions: {}
+
 jobs:
   release:
     name: Create Release
+    permissions:
+      contents: write
     uses: folio-org/kitfox-github/.github/workflows/release-application-version-flow.yml@master
     with:
       repo_owner: ${{ github.repository_owner }}
@@ -38,4 +42,5 @@ jobs:
       base_branch: ${{ inputs.base_branch != '' && inputs.base_branch || github.ref_name }}
       release_notes: ${{ inputs.release_notes }}
       dry_run: ${{ inputs.dry_run }}
-    secrets: inherit
+    secrets:
+      EUREKA_CI_SLACK_BOT_TOKEN: ${{ secrets.EUREKA_CI_SLACK_BOT_TOKEN }}

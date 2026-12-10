@@ -44,12 +44,13 @@ on:
         type: string
         default: ''
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   prepare-app-release:
     name: Prepare Application Release
+    permissions:
+      contents: write
     uses: folio-org/kitfox-github/.github/workflows/release-preparation.yml@master
     with:
       app_name: ${{ github.event.repository.name }}
@@ -61,4 +62,5 @@ jobs:
       dry_run: ${{ inputs.dry_run }}
       need_pr: ${{ inputs.need_pr }}
       prerelease_mode: ${{ inputs.prerelease_mode }}
-    secrets: inherit
+    secrets:
+      EUREKA_CI_SLACK_BOT_TOKEN: ${{ secrets.EUREKA_CI_SLACK_BOT_TOKEN }}
