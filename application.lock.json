@@ -1,13 +1,9 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012112",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012113",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012112",
+  "version" : "2.2.0-SNAPSHOT.100200000012113",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-tags-3.1.0-SNAPSHOT.2124",
-    "name" : "mod-tags",
-    "version" : "3.1.0-SNAPSHOT.2124"
-  }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
     "version" : "5.14.0-SNAPSHOT.2030"
@@ -15,6 +11,10 @@
     "id" : "mod-permissions-6.9.0-SNAPSHOT.2011",
     "name" : "mod-permissions",
     "version" : "6.9.0-SNAPSHOT.2011"
+  }, {
+    "id" : "mod-tags-3.1.0-SNAPSHOT.2124",
+    "name" : "mod-tags",
+    "version" : "3.1.0-SNAPSHOT.2124"
   }, {
     "id" : "mod-users-19.7.0-SNAPSHOT.2173",
     "name" : "mod-users",
@@ -65,6 +65,10 @@
     "version" : "2.3.0-SNAPSHOT.2100"
   } ],
   "uiModules" : [ {
+    "id" : "folio_stripes-smart-components-10.1.1099000000000931",
+    "name" : "folio_stripes-smart-components",
+    "version" : "10.1.1099000000000931"
+  }, {
     "id" : "folio_developer-11.0.1099000000000431",
     "name" : "folio_developer",
     "version" : "11.0.1099000000000431"
@@ -80,10 +84,6 @@
     "id" : "folio_notes-12.0.1099000000000187",
     "name" : "folio_notes",
     "version" : "12.0.1099000000000187"
-  }, {
-    "id" : "folio_stripes-smart-components-10.1.1099000000000916",
-    "name" : "folio_stripes-smart-components",
-    "version" : "10.1.1099000000000916"
   }, {
     "id" : "folio_authorization-policies-2.0.1099000000000160",
     "name" : "folio_authorization-policies",
@@ -4596,7 +4596,7 @@
       }
     }
   }, {
-    "id" : "folio_stripes-smart-components-10.1.1099000000000916",
+    "id" : "folio_stripes-smart-components-10.1.1099000000000931",
     "name" : "Connected Stripes components",
     "requires" : [ {
       "id" : "notes",
