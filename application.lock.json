@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.0.54",
+  "id" : "app-platform-minimal-2.0.55",
   "name" : "app-platform-minimal",
-  "version" : "2.0.54",
+  "version" : "2.0.55",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-roles-keycloak-3.0.16",
-    "name" : "mod-roles-keycloak",
-    "version" : "3.0.16"
+    "id" : "mod-login-keycloak-3.0.6",
+    "name" : "mod-login-keycloak",
+    "version" : "3.0.6"
   }, {
     "id" : "mod-configuration-5.12.1",
     "name" : "mod-configuration",
@@ -32,13 +32,13 @@
     "name" : "mod-password-validator",
     "version" : "3.4.1"
   }, {
-    "id" : "mod-login-keycloak-3.0.5",
-    "name" : "mod-login-keycloak",
-    "version" : "3.0.5"
-  }, {
     "id" : "mod-users-keycloak-3.0.13",
     "name" : "mod-users-keycloak",
     "version" : "3.0.13"
+  }, {
+    "id" : "mod-roles-keycloak-3.0.16",
+    "name" : "mod-roles-keycloak",
+    "version" : "3.0.16"
   }, {
     "id" : "mod-notes-7.0.0",
     "name" : "mod-notes",
@@ -1400,7 +1400,7 @@
       } ]
     }
   }, {
-    "id" : "mod-login-keycloak-3.0.5",
+    "id" : "mod-login-keycloak-3.0.6",
     "name" : "keycloak-login",
     "requires" : [ {
       "id" : "users",
@@ -1626,7 +1626,7 @@
       "subPermissions" : [ "auth.token.post", "auth.token.sign.post", "auth.refreshtoken.post", "auth.token.refresh.post" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioorg/mod-login-keycloak:3.0.5",
+      "dockerImage" : "folioorg/mod-login-keycloak:3.0.6",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
