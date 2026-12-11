@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.1.25",
+  "id" : "app-platform-minimal-2.1.26",
   "name" : "app-platform-minimal",
-  "version" : "2.1.25",
+  "version" : "2.1.26",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "edge-users-2.2.3",
-    "name" : "edge-users",
-    "version" : "2.2.3"
+    "id" : "mod-tags-3.0.2",
+    "name" : "mod-tags",
+    "version" : "3.0.2"
   }, {
     "id" : "mod-configuration-5.13.0",
     "name" : "mod-configuration",
@@ -15,10 +15,6 @@
     "id" : "mod-permissions-6.8.0",
     "name" : "mod-permissions",
     "version" : "6.8.0"
-  }, {
-    "id" : "mod-tags-3.0.1",
-    "name" : "mod-tags",
-    "version" : "3.0.1"
   }, {
     "id" : "mod-users-19.6.2",
     "name" : "mod-users",
@@ -59,15 +55,19 @@
     "id" : "mod-okapi-facade-4.0.2",
     "name" : "mod-okapi-facade",
     "version" : "4.0.2"
+  }, {
+    "id" : "edge-users-2.2.3",
+    "name" : "edge-users",
+    "version" : "2.2.3"
   } ],
   "uiModules" : [ {
-    "id" : "folio_tags-10.0.1",
-    "name" : "folio_tags",
-    "version" : "10.0.1"
-  }, {
     "id" : "folio_developer-11.0.0",
     "name" : "folio_developer",
     "version" : "11.0.0"
+  }, {
+    "id" : "folio_tags-10.0.1",
+    "name" : "folio_tags",
+    "version" : "10.0.1"
   }, {
     "id" : "folio_stripes-core-11.1.8",
     "name" : "folio_stripes-core",
@@ -409,7 +409,7 @@
       }
     }
   }, {
-    "id" : "mod-tags-3.0.1",
+    "id" : "mod-tags-3.0.2",
     "name" : "Tags",
     "requires" : [ ],
     "provides" : [ {
@@ -478,7 +478,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioorg/mod-tags:3.0.1",
+      "dockerImage" : "folioorg/mod-tags:3.0.2",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
