@@ -8,7 +8,7 @@ logic.
 
 | Workflow | Trigger | Calls (kitfox-github) | Purpose |
 |---|---|---|---|
-| [Application Update Scheduler](#application-update-scheduler) | schedule + manual | `application-update.yml` | Keep module versions current on configured branches |
+| [Application Update Scheduler](#application-update-scheduler) | module build + schedule + manual | `application-update.yml` | Keep module versions current on configured branches |
 | [Feature Build](#feature-build) | manual | `application-update.yml` | Build a descriptor from a feature branch with custom modules |
 | [Release Application Version](#release-application-version) | manual | `release-application-version-flow.yml` | Create a GitHub Release (tag + descriptor asset) |
 | [Release Preparation](#release-preparation) | manual | `release-preparation.yml` | Cut a new release branch from a previous one |
@@ -21,7 +21,12 @@ without changing the app repo.
 ## Application Update Scheduler
 
 **File**: `.github/workflows/update-scheduler.yml`
-**Trigger**: `schedule` (every 20 minutes) and `workflow_dispatch`
+**Trigger**: `workflow_dispatch` and a daily `schedule`
+
+The [Application Update Router](https://github.com/folio-org/kitfox-github/blob/master/.github/docs/application-update-router.md)
+starts this workflow when a module of the application publishes a new version. The daily run catches
+whatever that missed. The run name shows how a run was started: `[triggered]` by the router,
+`[manual]` by a person, no mark for the schedule.
 
 The automation that keeps applications up to date. It reads `.github/update-config.yml` via the
 `get-update-config` action, builds a matrix of enabled branches, and runs `application-update.yml`

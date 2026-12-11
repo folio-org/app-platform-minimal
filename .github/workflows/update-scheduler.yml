@@ -1,10 +1,10 @@
 name: Application Update Scheduler
 
-run-name: Application update scheduler ${{ github.event_name == 'workflow_dispatch' && '[manual]' || '' }}
+run-name: Application update scheduler ${{ github.event_name == 'workflow_dispatch' && (github.actor == 'eureka-ci[bot]' && '[triggered]' || '[manual]') || '' }}
 
 on:
   schedule:
-    - cron: "*/20 * * * *"
+    - cron: "0 19 * * *"
 
   workflow_dispatch:
     inputs:
