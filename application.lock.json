@@ -1,9 +1,13 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012113",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012118",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012113",
+  "version" : "2.2.0-SNAPSHOT.100200000012118",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
+    "id" : "mod-notes-8.1.0-SNAPSHOT.2272",
+    "name" : "mod-notes",
+    "version" : "8.1.0-SNAPSHOT.2272"
+  }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
     "version" : "5.14.0-SNAPSHOT.2030"
@@ -40,10 +44,6 @@
     "name" : "mod-roles-keycloak",
     "version" : "4.1.0-SNAPSHOT.2690"
   }, {
-    "id" : "mod-notes-8.1.0-SNAPSHOT.2269",
-    "name" : "mod-notes",
-    "version" : "8.1.0-SNAPSHOT.2269"
-  }, {
     "id" : "mod-scheduler-4.1.0-SNAPSHOT.2500",
     "name" : "mod-scheduler",
     "version" : "4.1.0-SNAPSHOT.2500"
@@ -65,10 +65,6 @@
     "version" : "2.3.0-SNAPSHOT.2100"
   } ],
   "uiModules" : [ {
-    "id" : "folio_stripes-smart-components-10.1.1099000000000931",
-    "name" : "folio_stripes-smart-components",
-    "version" : "10.1.1099000000000931"
-  }, {
     "id" : "folio_developer-11.0.1099000000000431",
     "name" : "folio_developer",
     "version" : "11.0.1099000000000431"
@@ -84,6 +80,10 @@
     "id" : "folio_notes-12.0.1099000000000187",
     "name" : "folio_notes",
     "version" : "12.0.1099000000000187"
+  }, {
+    "id" : "folio_stripes-smart-components-10.1.1099000000000931",
+    "name" : "folio_stripes-smart-components",
+    "version" : "10.1.1099000000000931"
   }, {
     "id" : "folio_authorization-policies-2.0.1099000000000160",
     "name" : "folio_authorization-policies",
@@ -2630,7 +2630,7 @@
       }
     }
   }, {
-    "id" : "mod-notes-8.1.0-SNAPSHOT.2269",
+    "id" : "mod-notes-8.1.0-SNAPSHOT.2272",
     "name" : "Notes",
     "requires" : [ {
       "id" : "users",
@@ -2773,7 +2773,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-notes:8.1.0-SNAPSHOT.2269",
+      "dockerImage" : "folioci/mod-notes:8.1.0-SNAPSHOT.2272",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
