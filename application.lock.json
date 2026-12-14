@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012121",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012122",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012121",
+  "version" : "2.2.0-SNAPSHOT.100200000012122",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-settings-1.4.0-SNAPSHOT.2509",
+    "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
     "name" : "mod-settings",
-    "version" : "1.4.0-SNAPSHOT.2509"
+    "version" : "1.4.0-SNAPSHOT.2516"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -2959,7 +2959,7 @@
       }
     }
   }, {
-    "id" : "mod-settings-1.4.0-SNAPSHOT.2509",
+    "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
     "name" : "settings",
     "requires" : [ {
       "id" : "authtoken",
@@ -3147,7 +3147,7 @@
       "subPermissions" : [ "mod-settings.entries.item.post", "mod-settings.entries.collection.get", "mod-settings.entries.item.get", "mod-settings.entries.item.put", "mod-settings.entries.item.delete", "mod-settings.entries.put" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-settings:1.4.0-SNAPSHOT.2509",
+      "dockerImage" : "folioci/mod-settings:1.4.0-SNAPSHOT.2516",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
