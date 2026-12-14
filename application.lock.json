@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012119",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012120",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012119",
+  "version" : "2.2.0-SNAPSHOT.100200000012120",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2508",
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2511",
     "name" : "mod-scheduler",
-    "version" : "4.1.0-SNAPSHOT.2508"
+    "version" : "4.1.0-SNAPSHOT.2511"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -2851,7 +2851,7 @@
       }
     }
   }, {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2508",
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2511",
     "name" : "Scheduler",
     "provides" : [ {
       "id" : "scheduler",
@@ -2917,7 +2917,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2508",
+      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2511",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
