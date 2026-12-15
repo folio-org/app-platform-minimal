@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012122",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012126",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012122",
+  "version" : "2.2.0-SNAPSHOT.100200000012126",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
-    "name" : "mod-settings",
-    "version" : "1.4.0-SNAPSHOT.2516"
+    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2447",
+    "name" : "mod-users-keycloak",
+    "version" : "4.1.0-SNAPSHOT.2447"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -36,10 +36,6 @@
     "name" : "mod-login-keycloak",
     "version" : "4.1.0-SNAPSHOT.2340"
   }, {
-    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2391",
-    "name" : "mod-users-keycloak",
-    "version" : "4.1.0-SNAPSHOT.2391"
-  }, {
     "id" : "mod-roles-keycloak-4.1.0-SNAPSHOT.2690",
     "name" : "mod-roles-keycloak",
     "version" : "4.1.0-SNAPSHOT.2690"
@@ -51,6 +47,10 @@
     "id" : "mod-scheduler-4.1.0-SNAPSHOT.2511",
     "name" : "mod-scheduler",
     "version" : "4.1.0-SNAPSHOT.2511"
+  }, {
+    "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
+    "name" : "mod-settings",
+    "version" : "1.4.0-SNAPSHOT.2516"
   }, {
     "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2183",
     "name" : "mod-okapi-facade",
@@ -1808,7 +1808,7 @@
       "dockerCMD" : [ "verify.user=true" ]
     }
   }, {
-    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2391",
+    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2447",
     "name" : "Users business logic (with Keycloak)",
     "requires" : [ {
       "id" : "users",
@@ -2047,7 +2047,7 @@
       "subPermissions" : [ "users-keycloak.migrations.post", "users-keycloak.migrations.get", "users-keycloak.migrations.delete", "users-keycloak.idp-migrations.post", "users-keycloak.idp-migrations.delete", "users-keycloak.item.get", "users-keycloak.item.post", "users-keycloak.item.put", "users-keycloak.item.delete", "users-keycloak.password-reset-link.generate", "users-keycloak.password-reset-link.reset", "users-keycloak.password-reset-link.validate", "users-keycloak.read.restricted", "users-keycloak.read.basic", "users-keycloak.users.permissions.collection.get", "users-keycloak.auth-users.item.get", "users-keycloak.auth-users.item.post" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-users-keycloak:4.1.0-SNAPSHOT.2391",
+      "dockerImage" : "folioci/mod-users-keycloak:4.1.0-SNAPSHOT.2447",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
