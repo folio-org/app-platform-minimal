@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.0.55",
+  "id" : "app-platform-minimal-2.0.56",
   "name" : "app-platform-minimal",
-  "version" : "2.0.55",
+  "version" : "2.0.56",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-login-keycloak-3.0.6",
-    "name" : "mod-login-keycloak",
-    "version" : "3.0.6"
+    "id" : "mod-users-keycloak-3.0.14",
+    "name" : "mod-users-keycloak",
+    "version" : "3.0.14"
   }, {
     "id" : "mod-configuration-5.12.1",
     "name" : "mod-configuration",
@@ -32,9 +32,9 @@
     "name" : "mod-password-validator",
     "version" : "3.4.1"
   }, {
-    "id" : "mod-users-keycloak-3.0.13",
-    "name" : "mod-users-keycloak",
-    "version" : "3.0.13"
+    "id" : "mod-login-keycloak-3.0.6",
+    "name" : "mod-login-keycloak",
+    "version" : "3.0.6"
   }, {
     "id" : "mod-roles-keycloak-3.0.16",
     "name" : "mod-roles-keycloak",
@@ -1717,8 +1717,42 @@
       "dockerCMD" : [ "verify.user=true" ]
     }
   }, {
-    "id" : "mod-users-keycloak-3.0.13",
+    "id" : "mod-users-keycloak-3.0.14",
     "name" : "Users business logic (with Keycloak)",
+    "requires" : [ {
+      "id" : "users",
+      "version" : "16.1"
+    }, {
+      "id" : "permissions",
+      "version" : "5.6"
+    }, {
+      "id" : "login",
+      "version" : "7.3"
+    }, {
+      "id" : "configuration",
+      "version" : "2.0"
+    }, {
+      "id" : "password-validator",
+      "version" : "1.0"
+    }, {
+      "id" : "permissions-users",
+      "version" : "1.0"
+    }, {
+      "id" : "capabilities",
+      "version" : "1.1"
+    }, {
+      "id" : "policies",
+      "version" : "1.1"
+    }, {
+      "id" : "roles-user",
+      "version" : "1.0"
+    }, {
+      "id" : "user-capability-sets",
+      "version" : "1.0"
+    }, {
+      "id" : "user-capabilities",
+      "version" : "1.1"
+    } ],
     "provides" : [ {
       "id" : "users-keycloak",
       "version" : "1.0",
@@ -1779,14 +1813,14 @@
       }, {
         "methods" : [ "POST" ],
         "pathPattern" : "/users-keycloak/forgotten/password",
-        "permissionsDesired" : [ ],
         "permissionsRequired" : [ ],
+        "permissionsDesired" : [ ],
         "modulePermissions" : [ "users.edit", "users.item.put", "perms.users.item.put", "configuration.entries.collection.get", "users.collection.get", "users.item.get", "login.password-reset-action.post", "notify.item.post", "notify.users.item.post" ]
       }, {
         "methods" : [ "POST" ],
         "pathPattern" : "/users-keycloak/forgotten/username",
-        "permissionsDesired" : [ ],
         "permissionsRequired" : [ ],
+        "permissionsDesired" : [ ],
         "modulePermissions" : [ "users.edit", "users.item.put", "perms.users.item.put", "configuration.entries.collection.get", "users.collection.get", "notify.users.item.post", "notify.item.post" ]
       }, {
         "methods" : [ "POST" ],
@@ -1797,14 +1831,14 @@
       }, {
         "methods" : [ "POST" ],
         "pathPattern" : "/users-keycloak/password-reset/reset",
-        "permissionsDesired" : [ ],
         "permissionsRequired" : [ "users-keycloak.password-reset-link.reset" ],
+        "permissionsDesired" : [ ],
         "modulePermissions" : [ "login.password-reset-action.get", "users.item.get", "login.password-reset.post", "validation.validate.post", "notify.users.item.post", "notify.item.post" ]
       }, {
         "methods" : [ "POST" ],
         "pathPattern" : "/users-keycloak/password-reset/validate",
-        "permissionsDesired" : [ ],
         "permissionsRequired" : [ "users-keycloak.password-reset-link.validate" ],
+        "permissionsDesired" : [ ],
         "modulePermissions" : [ "users.item.get", "login.password-reset-action.get" ]
       }, {
         "methods" : [ "GET" ],
@@ -1833,40 +1867,6 @@
         "pathPattern" : "/_/tenant/{id}"
       } ]
     } ],
-    "requires" : [ {
-      "id" : "users",
-      "version" : "16.1"
-    }, {
-      "id" : "permissions",
-      "version" : "5.6"
-    }, {
-      "id" : "login",
-      "version" : "7.3"
-    }, {
-      "id" : "configuration",
-      "version" : "2.0"
-    }, {
-      "id" : "password-validator",
-      "version" : "1.0"
-    }, {
-      "id" : "permissions-users",
-      "version" : "1.0"
-    }, {
-      "id" : "capabilities",
-      "version" : "1.1"
-    }, {
-      "id" : "policies",
-      "version" : "1.1"
-    }, {
-      "id" : "roles-user",
-      "version" : "1.0"
-    }, {
-      "id" : "user-capability-sets",
-      "version" : "1.0"
-    }, {
-      "id" : "user-capabilities",
-      "version" : "1.1"
-    } ],
     "optional" : [ {
       "id" : "notify",
       "version" : "2.0"
@@ -1881,86 +1881,90 @@
       "version" : "1.0"
     } ],
     "permissionSets" : [ {
-      "description" : "Create a new Users Migration",
+      "permissionName" : "users-keycloak.migrations.post",
       "displayName" : "Users (keycloak) - create new migration",
-      "permissionName" : "users-keycloak.migrations.post"
+      "description" : "Create a new Users Migration"
     }, {
-      "description" : "Get Users Migration",
+      "permissionName" : "users-keycloak.migrations.get",
       "displayName" : "Users (keycloak) - retrieve users migration",
-      "permissionName" : "users-keycloak.migrations.get"
+      "description" : "Get Users Migration"
     }, {
-      "description" : "Delete Users Migration",
+      "permissionName" : "users-keycloak.migrations.delete",
       "displayName" : "Users (keycloak) - delete users migration",
-      "permissionName" : "users-keycloak.migrations.delete"
+      "description" : "Delete Users Migration"
     }, {
-      "description" : "Perform a new User Identity Provider (IDP) linking migration",
+      "permissionName" : "users-keycloak.idp-migrations.post",
       "displayName" : "Users (keycloak) - perform new user IDP linking migration operation",
-      "permissionName" : "users-keycloak.idp-migrations.post"
+      "description" : "Perform a new User Identity Provider (IDP) linking migration"
     }, {
-      "description" : "Perform a new User Identity Provider (IDP) unlinking migration",
+      "permissionName" : "users-keycloak.idp-migrations.delete",
       "displayName" : "Users (keycloak) - perform new user IDP unlinking migration operation",
-      "permissionName" : "users-keycloak.idp-migrations.delete"
+      "description" : "Perform a new User Identity Provider (IDP) unlinking migration"
     }, {
-      "description" : "Get user by ID",
+      "permissionName" : "users-keycloak.item.get",
       "displayName" : "Users (keycloak) - get user keycloak",
-      "permissionName" : "users-keycloak.item.get"
+      "description" : "Get user by ID"
     }, {
-      "description" : "Create user",
+      "permissionName" : "users-keycloak.item.post",
       "displayName" : "Users (keycloak) - create a new user keycloak",
-      "permissionName" : "users-keycloak.item.post"
+      "description" : "Create user"
     }, {
-      "description" : "Get users collection",
+      "permissionName" : "users-keycloak.collection.get",
       "displayName" : "Users (keycloak) - get users collection keycloak",
-      "permissionName" : "users-keycloak.collection.get"
+      "description" : "Get users collection"
     }, {
-      "description" : "Update user",
+      "permissionName" : "users-keycloak.item.put",
       "displayName" : "Users (keycloak) - update user keycloak",
-      "permissionName" : "users-keycloak.item.put"
+      "description" : "Update user"
     }, {
-      "description" : "Delete user",
+      "permissionName" : "users-keycloak.item.delete",
       "displayName" : "Users (keycloak) - delete user keycloak",
-      "permissionName" : "users-keycloak.item.delete"
+      "description" : "Delete user"
     }, {
-      "description" : "Generate password reset link for user",
+      "permissionName" : "users-keycloak.password-reset-link.generate",
       "displayName" : "Users (keycloak) - generate password reset link ",
-      "permissionName" : "users-keycloak.password-reset-link.generate"
+      "description" : "Generate password reset link for user"
     }, {
-      "description" : "Reset password by generated link",
+      "permissionName" : "users-keycloak.password-reset-link.reset",
       "displayName" : "Users (keycloak) - reset password",
-      "permissionName" : "users-keycloak.password-reset-link.reset"
+      "description" : "Reset password by generated link"
     }, {
-      "description" : "Validate password",
+      "permissionName" : "users-keycloak.password-reset-link.validate",
       "displayName" : "Users (keycloak) - validate password",
-      "permissionName" : "users-keycloak.password-reset-link.validate"
+      "description" : "Validate password"
     }, {
-      "description" : "Read basic",
+      "permissionName" : "users-keycloak.read.basic",
       "displayName" : "Users (keycloak) - read basic",
-      "permissionName" : "users-keycloak.read.basic"
+      "description" : "Read basic"
     }, {
-      "description" : "Read restricted",
+      "permissionName" : "users-keycloak.read.restricted",
       "displayName" : "Users (keycloak) - read restricted",
-      "permissionName" : "users-keycloak.read.restricted"
+      "description" : "Read restricted"
     }, {
-      "description" : "User permissions read",
+      "permissionName" : "users-keycloak.users.permissions.collection.get",
       "displayName" : "Users (keycloak) - find permissions for user",
-      "permissionName" : "users-keycloak.users.permissions.collection.get"
+      "description" : "User permissions read"
     }, {
-      "description" : "Verify existence of a Keycloak user",
+      "permissionName" : "users-keycloak.auth-users.item.get",
       "displayName" : "Users (keycloak) - verify exists",
-      "permissionName" : "users-keycloak.auth-users.item.get"
+      "description" : "Verify existence of a Keycloak user"
     }, {
-      "description" : "Create Keycloak user for Folio user, if not yet present",
+      "permissionName" : "users-keycloak.auth-users.item.post",
       "displayName" : "Users (keycloak) - ensure created",
-      "permissionName" : "users-keycloak.auth-users.item.post"
+      "description" : "Create Keycloak user for Folio user, if not yet present"
     }, {
-      "description" : "All permissions for user operations",
-      "displayName" : "Users (keycloak) - all users permissions",
       "permissionName" : "users-keycloak.all",
+      "displayName" : "Users (keycloak) - all users permissions",
+      "description" : "All permissions for user operations",
       "subPermissions" : [ "users-keycloak.migrations.post", "users-keycloak.migrations.get", "users-keycloak.migrations.delete", "users-keycloak.idp-migrations.post", "users-keycloak.idp-migrations.delete", "users-keycloak.item.get", "users-keycloak.item.post", "users-keycloak.collection.get", "users-keycloak.item.put", "users-keycloak.item.delete", "users-keycloak.password-reset-link.generate", "users-keycloak.password-reset-link.reset", "users-keycloak.password-reset-link.validate", "users-keycloak.read.restricted", "users-keycloak.read.basic", "users-keycloak.users.permissions.collection.get", "users-keycloak.auth-users.item.get", "users-keycloak.auth-users.item.post" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "mod-users-keycloak:3.0.13",
-      "dockerPull" : false,
+      "dockerImage" : "folioorg/mod-users-keycloak:3.0.14",
+      "dockerPull" : true,
+      "env" : [ {
+        "name" : "JAVA_OPTIONS",
+        "value" : "-XX:MaxRAMPercentage=66.0"
+      } ],
       "dockerArgs" : {
         "HostConfig" : {
           "Memory" : 536870912,
@@ -1970,11 +1974,7 @@
             } ]
           }
         }
-      },
-      "env" : [ {
-        "name" : "JAVA_OPTIONS",
-        "value" : "-XX:MaxRAMPercentage=66.0"
-      } ]
+      }
     }
   }, {
     "id" : "mod-roles-keycloak-3.0.16",
