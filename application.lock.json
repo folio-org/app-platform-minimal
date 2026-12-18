@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012133",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012134",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012133",
+  "version" : "2.2.0-SNAPSHOT.100200000012134",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-tags-3.1.0-SNAPSHOT.2128",
-    "name" : "mod-tags",
-    "version" : "3.1.0-SNAPSHOT.2128"
+    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2145",
+    "name" : "mod-password-validator",
+    "version" : "4.1.0-SNAPSHOT.2145"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -16,6 +16,10 @@
     "name" : "mod-permissions",
     "version" : "6.9.0-SNAPSHOT.2011"
   }, {
+    "id" : "mod-tags-3.1.0-SNAPSHOT.2128",
+    "name" : "mod-tags",
+    "version" : "3.1.0-SNAPSHOT.2128"
+  }, {
     "id" : "mod-users-19.7.0-SNAPSHOT.2182",
     "name" : "mod-users",
     "version" : "19.7.0-SNAPSHOT.2182"
@@ -23,10 +27,6 @@
     "id" : "mod-users-bl-8.1.0-SNAPSHOT.2017",
     "name" : "mod-users-bl",
     "version" : "8.1.0-SNAPSHOT.2017"
-  }, {
-    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2142",
-    "name" : "mod-password-validator",
-    "version" : "4.1.0-SNAPSHOT.2142"
   }, {
     "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2340",
     "name" : "mod-login-keycloak",
@@ -1375,7 +1375,7 @@
       }
     }
   }, {
-    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2142",
+    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2145",
     "name" : "Password Validator Module",
     "requires" : [ {
       "id" : "users",
@@ -1449,7 +1449,7 @@
       "subPermissions" : [ "validation.validate.post", "validation.rules.item.post", "validation.rules.item.put", "validation.rules.item.get" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-password-validator:4.1.0-SNAPSHOT.2142",
+      "dockerImage" : "folioci/mod-password-validator:4.1.0-SNAPSHOT.2145",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
