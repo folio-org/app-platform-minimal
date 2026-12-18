@@ -1,13 +1,9 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012130",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012132",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012130",
+  "version" : "2.2.0-SNAPSHOT.100200000012132",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-users-19.7.0-SNAPSHOT.2182",
-    "name" : "mod-users",
-    "version" : "19.7.0-SNAPSHOT.2182"
-  }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
     "version" : "5.14.0-SNAPSHOT.2030"
@@ -19,6 +15,10 @@
     "id" : "mod-tags-3.1.0-SNAPSHOT.2124",
     "name" : "mod-tags",
     "version" : "3.1.0-SNAPSHOT.2124"
+  }, {
+    "id" : "mod-users-19.7.0-SNAPSHOT.2182",
+    "name" : "mod-users",
+    "version" : "19.7.0-SNAPSHOT.2182"
   }, {
     "id" : "mod-users-bl-8.1.0-SNAPSHOT.2017",
     "name" : "mod-users-bl",
@@ -65,6 +65,10 @@
     "version" : "2.3.0-SNAPSHOT.2100"
   } ],
   "uiModules" : [ {
+    "id" : "folio_stripes-core-11.2.1099000000002156",
+    "name" : "folio_stripes-core",
+    "version" : "11.2.1099000000002156"
+  }, {
     "id" : "folio_developer-11.0.1099000000000431",
     "name" : "folio_developer",
     "version" : "11.0.1099000000000431"
@@ -72,10 +76,6 @@
     "id" : "folio_tags-11.0.1099000000000128",
     "name" : "folio_tags",
     "version" : "11.0.1099000000000128"
-  }, {
-    "id" : "folio_stripes-core-11.2.1099000000002139",
-    "name" : "folio_stripes-core",
-    "version" : "11.2.1099000000002139"
   }, {
     "id" : "folio_notes-12.0.1099000000000187",
     "name" : "folio_notes",
@@ -4464,7 +4464,7 @@
       }
     }
   }, {
-    "id" : "folio_stripes-core-11.2.1099000000002139",
+    "id" : "folio_stripes-core-11.2.1099000000002156",
     "name" : "The starting point for Stripes applications",
     "requires" : [ {
       "id" : "users-bl",
