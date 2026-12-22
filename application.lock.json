@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012134",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012139",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012134",
+  "version" : "2.2.0-SNAPSHOT.100200000012139",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2145",
-    "name" : "mod-password-validator",
-    "version" : "4.1.0-SNAPSHOT.2145"
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2514",
+    "name" : "mod-scheduler",
+    "version" : "4.1.0-SNAPSHOT.2514"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -28,6 +28,10 @@
     "name" : "mod-users-bl",
     "version" : "8.1.0-SNAPSHOT.2017"
   }, {
+    "id" : "mod-password-validator-4.1.0-SNAPSHOT.2145",
+    "name" : "mod-password-validator",
+    "version" : "4.1.0-SNAPSHOT.2145"
+  }, {
     "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2340",
     "name" : "mod-login-keycloak",
     "version" : "4.1.0-SNAPSHOT.2340"
@@ -43,10 +47,6 @@
     "id" : "mod-notes-8.1.0-SNAPSHOT.2272",
     "name" : "mod-notes",
     "version" : "8.1.0-SNAPSHOT.2272"
-  }, {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2511",
-    "name" : "mod-scheduler",
-    "version" : "4.1.0-SNAPSHOT.2511"
   }, {
     "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
     "name" : "mod-settings",
@@ -2854,7 +2854,7 @@
       }
     }
   }, {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2511",
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2514",
     "name" : "Scheduler",
     "provides" : [ {
       "id" : "scheduler",
@@ -2920,7 +2920,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2511",
+      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2514",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
