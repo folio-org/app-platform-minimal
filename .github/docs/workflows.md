@@ -117,8 +117,10 @@ versions for the new release line. Typically run by the Kitfox team during relea
   `github.repository`) — never hardcoded.
 - **Explicit secrets, no `secrets: inherit`.** The update and feature build wrappers pass `EUREKA_HEADER_KEY`,
   `EUREKA_HEADER_VALUE`, `EUREKA_REGISTRY_S3_ACCESS_KEY_ID`, `EUREKA_REGISTRY_S3_SECRET_ACCESS_KEY` (read-only
-  key of the S3 fallback module registry) and `EUREKA_CI_SLACK_BOT_TOKEN`; the release wrappers pass only the
-  Slack token. All are organization secrets. The GitHub App key is never available in application repositories.
+  key of the S3 fallback module registry) and `EUREKA_CI_SLACK_BOT_TOKEN`; the update wrapper also passes
+  `EUREKA_CI_REVIEWER_APP_CLIENT_ID` and `EUREKA_CI_REVIEWER_APP_KEY`, the reviewer GitHub App that only requests
+  team reviewers on the update PR. The release wrappers pass only the Slack token. All are organization secrets.
+  The Eureka CI App key is never available in application repositories.
 - **Permissions per job**, `permissions: {}` at the workflow level. Commits, PRs and releases are made with the
   repository's `github.token`.
 - **`@master` pin** on the `kitfox-github` reusable workflow.
