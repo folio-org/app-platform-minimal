@@ -1,16 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012149",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012151",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012149",
+  "version" : "2.2.0-SNAPSHOT.100200000012151",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2468",
-    "name" : "mod-users-keycloak",
-    "version" : "4.1.0-SNAPSHOT.2468"
-  }, {
-    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2191",
+    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2194",
     "name" : "mod-okapi-facade",
-    "version" : "4.1.0-SNAPSHOT.2191"
+    "version" : "4.1.0-SNAPSHOT.2194"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -39,6 +35,10 @@
     "id" : "mod-login-keycloak-4.1.0-SNAPSHOT.2340",
     "name" : "mod-login-keycloak",
     "version" : "4.1.0-SNAPSHOT.2340"
+  }, {
+    "id" : "mod-users-keycloak-4.1.0-SNAPSHOT.2468",
+    "name" : "mod-users-keycloak",
+    "version" : "4.1.0-SNAPSHOT.2468"
   }, {
     "id" : "mod-roles-keycloak-4.1.0-SNAPSHOT.2693",
     "name" : "mod-roles-keycloak",
@@ -3186,7 +3186,7 @@
       }
     }
   }, {
-    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2191",
+    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2194",
     "name" : "Okapi facade",
     "requires" : [ ],
     "provides" : [ {
@@ -3649,7 +3649,7 @@
       "subPermissions" : [ "okapi.deploy", "okapi.modules", "okapi.tenants", "okapi.tenantmodules", "okapi.timers", "okapi.interfaces", "okapi.version.get", "okapi.env" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-okapi-facade:4.1.0-SNAPSHOT.2191",
+      "dockerImage" : "folioci/mod-okapi-facade:4.1.0-SNAPSHOT.2194",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
