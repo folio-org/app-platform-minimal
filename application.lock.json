@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012151",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012153",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012151",
+  "version" : "2.2.0-SNAPSHOT.100200000012153",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2194",
-    "name" : "mod-okapi-facade",
-    "version" : "4.1.0-SNAPSHOT.2194"
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2519",
+    "name" : "mod-scheduler",
+    "version" : "4.1.0-SNAPSHOT.2519"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -48,13 +48,13 @@
     "name" : "mod-notes",
     "version" : "8.1.0-SNAPSHOT.2272"
   }, {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2514",
-    "name" : "mod-scheduler",
-    "version" : "4.1.0-SNAPSHOT.2514"
-  }, {
     "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
     "name" : "mod-settings",
     "version" : "1.4.0-SNAPSHOT.2516"
+  }, {
+    "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2194",
+    "name" : "mod-okapi-facade",
+    "version" : "4.1.0-SNAPSHOT.2194"
   }, {
     "id" : "mod-locations-1.0.0-SNAPSHOT.2114",
     "name" : "mod-locations",
@@ -2854,7 +2854,7 @@
       }
     }
   }, {
-    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2514",
+    "id" : "mod-scheduler-4.1.0-SNAPSHOT.2519",
     "name" : "Scheduler",
     "provides" : [ {
       "id" : "scheduler",
@@ -2920,7 +2920,7 @@
       "visible" : false
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2514",
+      "dockerImage" : "folioci/mod-scheduler:4.1.0-SNAPSHOT.2519",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
