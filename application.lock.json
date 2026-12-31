@@ -1,12 +1,12 @@
 {
-  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012160",
+  "id" : "app-platform-minimal-2.2.0-SNAPSHOT.100200000012162",
   "name" : "app-platform-minimal",
-  "version" : "2.2.0-SNAPSHOT.100200000012160",
+  "version" : "2.2.0-SNAPSHOT.100200000012162",
   "description" : "Minimal FOLIO platform installation",
   "modules" : [ {
-    "id" : "mod-users-bl-8.1.0-SNAPSHOT.2023",
-    "name" : "mod-users-bl",
-    "version" : "8.1.0-SNAPSHOT.2023"
+    "id" : "mod-settings-1.4.0-SNAPSHOT.2526",
+    "name" : "mod-settings",
+    "version" : "1.4.0-SNAPSHOT.2526"
   }, {
     "id" : "mod-configuration-5.14.0-SNAPSHOT.2030",
     "name" : "mod-configuration",
@@ -23,6 +23,10 @@
     "id" : "mod-users-19.7.0-SNAPSHOT.2189",
     "name" : "mod-users",
     "version" : "19.7.0-SNAPSHOT.2189"
+  }, {
+    "id" : "mod-users-bl-8.1.0-SNAPSHOT.2023",
+    "name" : "mod-users-bl",
+    "version" : "8.1.0-SNAPSHOT.2023"
   }, {
     "id" : "mod-password-validator-4.1.0-SNAPSHOT.2145",
     "name" : "mod-password-validator",
@@ -47,10 +51,6 @@
     "id" : "mod-scheduler-4.1.0-SNAPSHOT.2522",
     "name" : "mod-scheduler",
     "version" : "4.1.0-SNAPSHOT.2522"
-  }, {
-    "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
-    "name" : "mod-settings",
-    "version" : "1.4.0-SNAPSHOT.2516"
   }, {
     "id" : "mod-okapi-facade-4.1.0-SNAPSHOT.2194",
     "name" : "mod-okapi-facade",
@@ -2962,7 +2962,7 @@
       }
     }
   }, {
-    "id" : "mod-settings-1.4.0-SNAPSHOT.2516",
+    "id" : "mod-settings-1.4.0-SNAPSHOT.2526",
     "name" : "settings",
     "requires" : [ {
       "id" : "authtoken",
@@ -3150,7 +3150,7 @@
       "subPermissions" : [ "mod-settings.entries.item.post", "mod-settings.entries.collection.get", "mod-settings.entries.item.get", "mod-settings.entries.item.put", "mod-settings.entries.item.delete", "mod-settings.entries.put" ]
     } ],
     "launchDescriptor" : {
-      "dockerImage" : "folioci/mod-settings:1.4.0-SNAPSHOT.2516",
+      "dockerImage" : "folioci/mod-settings:1.4.0-SNAPSHOT.2526",
       "dockerPull" : true,
       "env" : [ {
         "name" : "JAVA_OPTIONS",
